@@ -3,7 +3,7 @@
 
 --------------------------------------------------------------------------------
 -- 
--- File name:   ashtop_26.sql (based on ashtop.sql v1.2)
+-- File name:   ashtop26.sql (based on ashtop.sql v1.2)
 -- Purpose:     Display top ASH time (count of ASH samples) grouped by your
 --              specified dimensions
 --              %This shows each group's share of all matching samples.
@@ -13,10 +13,10 @@
 -- Copyright:   (c) http://blog.tanelpoder.com
 --              
 -- Usage:       
---     @ashtop_26 <grouping_cols> <filters> <fromtime> <totime>
+--     @ashtop26 <grouping_cols> <filters> <fromtime> <totime>
 --
 -- Example:
---     @ashtop_26 username,sql_id session_type='FOREGROUND' sysdate-1/24 sysdate
+--     @ashtop26 username,sql_id session_type='FOREGROUND' sysdate-1/24 sysdate
 --
 -- Other:
 --     This script uses only the in-memory GV$ACTIVE_SESSION_HISTORY, use
@@ -62,7 +62,7 @@ begin
            -- bar_chart() requires 23.26.4 or later
             '^23[.](26[.]([4-9]|[1-9][0-9]+)|2[7-9]|[3-9][0-9])([.]|$)'
     ) then
-        raise_application_error(-20001, 'this version of ashtop relies on bar_char() which requires 23.26.4 or later');
+        raise_application_error(-20001, 'this version of ashtop relies on bar_chart() which requires 23.26.4 or later');
     end if;
 end;
 /
